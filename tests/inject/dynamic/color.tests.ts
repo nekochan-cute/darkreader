@@ -30,9 +30,9 @@ describe('COLOR PARSING', () => {
             '<h1>RGB <strong>Power</strong>!</h1>',
         );
         createOrUpdateDynamicTheme(theme, null, false);
-        expect(getComputedStyle(container.querySelector('h1')!).backgroundColor).toBe('rgb(126, 68, 10)');
+        expect(getComputedStyle(container.querySelector('h1')!).backgroundColor).toBe('rgb(97, 53, 7)');
         expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(205, 200, 194)');
-        expect(getComputedStyle(container).backgroundColor).toBe('rgba(41, 136, 41, 0.4)');
+        expect(getComputedStyle(container).backgroundColor).toBe('rgba(54, 114, 34, 0.4)');
     });
 
     it('should modify HSL', async () => {
@@ -46,7 +46,7 @@ describe('COLOR PARSING', () => {
         );
         createOrUpdateDynamicTheme(theme, null, false);
         expect(getComputedStyle(container.querySelector('h1')!).backgroundColor).toBe('rgb(72, 29, 114)');
-        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(176, 129, 223)');
+        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(190, 151, 228)');
         expect(getComputedStyle(container).backgroundColor).toBe('rgb(72, 29, 114)');
     });
 
@@ -61,7 +61,7 @@ describe('COLOR PARSING', () => {
         );
         createOrUpdateDynamicTheme(theme, null, false);
         expect(getComputedStyle(container.querySelector('h1')!).backgroundColor).toBe('rgba(0, 0, 204, 0.7)');
-        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(51, 125, 255)');
+        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(119, 169, 255)');
         expect(getComputedStyle(container).backgroundColor).toBe('rgba(0, 0, 204, 0.05)');
     });
 
@@ -121,7 +121,7 @@ describe('COLOR PARSING', () => {
             '<h1>Weird color <strong>Power</strong>!</h1>',
         );
         createOrUpdateDynamicTheme(theme, null, false);
-        expect(getComputedStyle(container.querySelector('h1')!).backgroundImage).toBe('linear-gradient(rgb(27, 29, 30), calc(100% - 3px), rgba(0, 0, 0, 0)), linear-gradient(-90deg, rgb(204, 116, 0), rgb(193, 2, 82) 50%, rgb(0, 17, 146))');
+        expect(getComputedStyle(container.querySelector('h1')!).backgroundImage).toBe('linear-gradient(rgb(27, 29, 30), calc(100% - 3px), rgba(0, 0, 0, 0)), linear-gradient(-90deg, rgb(132, 75, 0), rgb(193, 2, 82) 50%, rgb(0, 17, 146))');
     });
 
     it('should update when colors change', () => {

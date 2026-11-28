@@ -3,7 +3,7 @@ import type {Theme} from '../../definitions';
 import {applyColorMatrix, createFilterMatrix} from '../../generators/utils/matrix';
 import {getRegisteredColor, registerColor} from '../../inject/dynamic-theme/palette';
 import type {RGBA, HSLA} from '../../utils/color';
-import {parseToHSLWithCache, rgbToHSL, hslToRGB, rgbToString, rgbToHexString} from '../../utils/color';
+import {getRelativeLuminance, parseToHSLWithCache, rgbToHSL, hslToRGB, rgbToString, rgbToHexString} from '../../utils/color';
 import {scale} from '../../utils/math';
 
 
@@ -142,21 +142,57 @@ function modifyLightModeHSL({h, s, l, a}: HSLA, poleFg: HSLA, poleBg: HSLA): HSL
 
 const MAX_BG_LIGHTNESS = 0.4;
 
+// At equal HSL lightness, yellow or green looks far brighter than blue or violet.
+// Shift lightness so a color is no brighter (background) or no darker (text) than a gray of that lightness.
+function limitToGrayLuminance(hsl: HSLA, isBackground: boolean): HSLA {
+    const target = getRelativeLuminance(hslToRGB({h: 0, s: 0, l: hsl.l}));
+    const isBelow = (l: number) => getRelativeLuminance(hslToRGB({...hsl, l})) <= target;
+    if (isBelow(hsl.l) === isBackground) {
+        return hsl;
+    }
+    let low = isBackground ? 0 : hsl.l;
+    let high = isBackground ? hsl.l : 1;
+    for (let i = 0; i < 12; i++) {
+        const mid = (low + high) / 2;
+        if (isBelow(mid)) {
+            low = mid;
+        } else {
+            high = mid;
+        }
+    }
+    return {...hsl, l: isBackground ? low : high};
+}
+
+// Lightness of the gray that has the same luminance as the color.
+function getGrayEquivalentLightness(hsl: HSLA): number {
+    const y = getRelativeLuminance(hslToRGB(hsl));
+    return y <= 0.0031308 ? y * 12.92 : 1.055 * y ** (1 / 2.4) - 0.055;
+}
+
+// Move HSL lightness halfway toward the perceived lightness, only in the direction that increases contrast.
+// Going all the way would make e.g. yellow highlights indistinguishable from the page background.
+function getContrastAdjustedLightness(hsl: HSLA, isBackground: boolean): number {
+    const perceived = getGrayEquivalentLightness(hsl);
+    const target = isBackground ? Math.max(hsl.l, perceived) : Math.min(hsl.l, perceived);
+    return (hsl.l + target) / 2;
+}
+
 function modifyBgHSL({h, s, l, a}: HSLA, pole: HSLA): HSLA {
-    const isDark = l < 0.5;
     const isBlue = h > 200 && h < 280;
     const isNeutral = s < 0.12 || (l > 0.8 && isBlue);
+    const lightness = isNeutral ? l : getContrastAdjustedLightness({h, s, l, a}, true);
+    const isDark = lightness < 0.5;
     if (isDark) {
-        const lx = scale(l, 0, 0.5, 0, MAX_BG_LIGHTNESS);
+        const lx = scale(lightness, 0, 0.5, 0, MAX_BG_LIGHTNESS);
         if (isNeutral) {
             const hx = pole.h;
             const sx = pole.s;
             return {h: hx, s: sx, l: lx, a};
         }
-        return {h, s, l: lx, a};
+        return limitToGrayLuminance({h, s, l: lx, a}, true);
     }
 
-    let lx = scale(l, 0.5, 1, MAX_BG_LIGHTNESS, pole.l);
+    let lx = scale(lightness, 0.5, 1, MAX_BG_LIGHTNESS, pole.l);
 
     if (isNeutral) {
         const hx = pole.h;
@@ -181,7 +217,7 @@ function modifyBgHSL({h, s, l, a}: HSLA, pole: HSLA): HSLA {
         lx *= 0.75;
     }
 
-    return {h: hx, s, l: lx, a};
+    return limitToGrayLuminance({h: hx, s, l: lx, a}, true);
 }
 
 function _modifyBackgroundColor(rgb: RGBA, theme: Theme) {
@@ -214,11 +250,12 @@ function modifyBlueFgHue(hue: number): number {
 }
 
 function modifyFgHSL({h, s, l, a}: HSLA, pole: HSLA): HSLA {
-    const isLight = l > 0.5;
     const isNeutral = l < 0.2 || s < 0.24;
+    const lightness = isNeutral ? l : getContrastAdjustedLightness({h, s, l, a}, false);
+    const isLight = lightness > 0.5;
     const isBlue = !isNeutral && h > 205 && h < 245;
     if (isLight) {
-        const lx = scale(l, 0.5, 1, MIN_FG_LIGHTNESS, pole.l);
+        const lx = scale(lightness, 0.5, 1, MIN_FG_LIGHTNESS, pole.l);
         if (isNeutral) {
             const hx = pole.h;
             const sx = pole.s;
@@ -228,7 +265,7 @@ function modifyFgHSL({h, s, l, a}: HSLA, pole: HSLA): HSLA {
         if (isBlue) {
             hx = modifyBlueFgHue(h);
         }
-        return {h: hx, s, l: lx, a};
+        return limitToGrayLuminance({h: hx, s, l: lx, a}, false);
     }
 
     if (isNeutral) {
@@ -242,12 +279,12 @@ function modifyFgHSL({h, s, l, a}: HSLA, pole: HSLA): HSLA {
     let lx: number;
     if (isBlue) {
         hx = modifyBlueFgHue(h);
-        lx = scale(l, 0, 0.5, pole.l, Math.min(1, MIN_FG_LIGHTNESS + 0.05));
+        lx = scale(lightness, 0, 0.5, pole.l, Math.min(1, MIN_FG_LIGHTNESS + 0.05));
     } else {
-        lx = scale(l, 0, 0.5, pole.l, MIN_FG_LIGHTNESS);
+        lx = scale(lightness, 0, 0.5, pole.l, MIN_FG_LIGHTNESS);
     }
 
-    return {h: hx, s, l: lx, a};
+    return limitToGrayLuminance({h: hx, s, l: lx, a}, false);
 }
 
 function _modifyForegroundColor(rgb: RGBA, theme: Theme) {

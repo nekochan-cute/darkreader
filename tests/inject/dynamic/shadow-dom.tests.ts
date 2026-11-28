@@ -57,7 +57,7 @@ describe('SHADOW DOM', () => {
 
         const shadowRoot = document.querySelector('.shadow-dom-wrapper')!.shadowRoot!;
         expect(getComputedStyle(shadowRoot.querySelector('h1')!).color).toBe('rgb(141, 141, 141)');
-        expect(getComputedStyle(shadowRoot.querySelector('strong')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(shadowRoot.querySelector('strong')!).color).toBe('rgb(255, 72, 72)');
         if (!__PLUS__) {
             const testCase = shadowRoot.querySelector('.test-case-style')!;
             expect(testCase.nextElementSibling!.classList.contains('darkreader--sync')).toBe(true);
@@ -84,7 +84,7 @@ describe('SHADOW DOM', () => {
         await timeout(0);
         const shadowRoot = document.querySelector('.shadow-dom-wrapper')!.shadowRoot!;
         expect(getComputedStyle(shadowRoot.querySelector('h1')!).color).toBe('rgb(141, 141, 141)');
-        expect(getComputedStyle(shadowRoot.querySelector('strong')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(shadowRoot.querySelector('strong')!).color).toBe('rgb(255, 72, 72)');
         if (!__PLUS__) {
             const testCase = shadowRoot.querySelector('.test-case-style')!;
             expect(shadowRoot.firstElementChild!.classList.contains('darkreader--inline')).toBe(true);
@@ -107,7 +107,7 @@ describe('SHADOW DOM', () => {
 
         await timeout(0);
         const shadowRoot = document.querySelector('.shadow-dom-wrapper')!.shadowRoot!;
-        expect(getComputedStyle(shadowRoot.querySelector('p')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(shadowRoot.querySelector('p')!).color).toBe('rgb(255, 72, 72)');
     });
 
     it('should handle defined custom elements', async () => {
@@ -132,7 +132,7 @@ describe('SHADOW DOM', () => {
 
         createOrUpdateDynamicTheme(theme, null, false);
         const shadowRoot = document.querySelector('custom-element')!.shadowRoot!;
-        expect(getComputedStyle(shadowRoot.querySelector('p')!).color).toBe('rgb(255, 198, 208)');
+        expect(getComputedStyle(shadowRoot.querySelector('p')!).color).toBe('rgb(255, 209, 217)');
     });
 
     it('should react to defined custom elements', async () => {
@@ -158,7 +158,7 @@ describe('SHADOW DOM', () => {
         customElements.define('delayed-custom-element', DelayedCustomElement);
         await timeout(0);
         const shadowRoot = document.querySelector('delayed-custom-element')!.shadowRoot!;
-        expect(getComputedStyle(shadowRoot.querySelector('p')!).color).toBe('rgb(255, 198, 208)');
+        expect(getComputedStyle(shadowRoot.querySelector('p')!).color).toBe('rgb(255, 209, 217)');
     });
 
     it('should override styles', async () => {
@@ -195,6 +195,6 @@ describe('SHADOW DOM', () => {
             expect((testCase.nextElementSibling as HTMLStyleElement).sheet!.cssRules.length).toBe(1);
             expect(shadowRoot.adoptedStyleSheets.length).toBe(2);
         }
-        expect(getComputedStyle(darkendH1).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(darkendH1).color).toBe('rgb(255, 72, 72)');
     });
 });

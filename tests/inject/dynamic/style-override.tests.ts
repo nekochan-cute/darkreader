@@ -58,7 +58,7 @@ describe('STYLE ELEMENTS', () => {
         expect(getComputedStyle(container).backgroundColor).toBe('rgb(0, 0, 0)');
         expect(getComputedStyle(container).color).toBe('rgb(255, 255, 255)');
         expect(getComputedStyle(container.querySelector('span')!).color).toBe('rgb(255, 255, 255)');
-        expect(getComputedStyle(container.querySelector('a')!).color).toBe('rgb(51, 145, 255)');
+        expect(getComputedStyle(container.querySelector('a')!).color).toBe('rgb(99, 171, 255)');
     });
 
     it('should override static style', async () => {
@@ -73,7 +73,7 @@ describe('STYLE ELEMENTS', () => {
         expect(getComputedStyle(container).backgroundColor).toBe('rgb(0, 0, 0)');
         expect(getComputedStyle(container.querySelector('h1')!).backgroundColor).toBe('rgb(102, 102, 102)');
         expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(255, 255, 255)');
-        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 72, 72)');
     });
 
     it('should override style with @import', async () => {
@@ -90,7 +90,7 @@ describe('STYLE ELEMENTS', () => {
         expect(getComputedStyle(container).backgroundColor).toBe('rgb(0, 0, 0)');
         expect(getComputedStyle(container.querySelector('h1')!).backgroundColor).toBe('rgb(102, 102, 102)');
         expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(255, 255, 255)');
-        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 72, 72)');
     });
 
     it('should override style with @import"..."', async () => {
@@ -107,7 +107,7 @@ describe('STYLE ELEMENTS', () => {
         expect(getComputedStyle(container).backgroundColor).toBe('rgb(0, 0, 0)');
         expect(getComputedStyle(container.querySelector('h1')!).backgroundColor).toBe('rgb(102, 102, 102)');
         expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(255, 255, 255)');
-        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 72, 72)');
     });
 
     it('should restore override', async () => {
@@ -120,7 +120,7 @@ describe('STYLE ELEMENTS', () => {
         );
         createOrUpdateDynamicTheme(theme, null, false);
         expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(141, 141, 141)');
-        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 72, 72)');
 
         if (!__PLUS__) {
             const style = document.querySelector('.testcase-style')!;
@@ -129,7 +129,7 @@ describe('STYLE ELEMENTS', () => {
             expect((style.nextSibling as HTMLStyleElement).classList.contains('darkreader--sync')).toBe(true);
         }
         expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(141, 141, 141)');
-        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 72, 72)');
     });
 
     it('should move override', async () => {
@@ -142,7 +142,7 @@ describe('STYLE ELEMENTS', () => {
         );
         createOrUpdateDynamicTheme(theme, null, false);
         expect(getComputedStyle(container.querySelector('h1')!).backgroundColor).toBe('rgb(102, 102, 102)');
-        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 72, 72)');
 
         const style = document.querySelector('.testcase-style')!;
         container.append(style);
@@ -151,7 +151,7 @@ describe('STYLE ELEMENTS', () => {
             expect((style.nextSibling as HTMLStyleElement).classList.contains('darkreader--sync')).toBe(true);
         }
         expect(getComputedStyle(container.querySelector('h1')!).backgroundColor).toBe('rgb(102, 102, 102)');
-        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 72, 72)');
     });
 
     it('should remove override', async () => {
@@ -191,7 +191,7 @@ describe('STYLE ELEMENTS', () => {
             expect((style.nextSibling as HTMLStyleElement).sheet!.cssRules[0].cssText).toBe('body { background-color: var(--darkreader-background-ffc0cb, #320009); }');
         }
         expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(141, 141, 141)');
-        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 72, 72)');
         expect(getComputedStyle(document.body).backgroundColor).toBe('rgb(50, 0, 9)');
     });
 
@@ -203,7 +203,7 @@ describe('STYLE ELEMENTS', () => {
             '<h1>Style <strong>text change</strong></h1>',
         );
         createOrUpdateDynamicTheme(theme, null, false);
-        expect(getComputedStyle(document.querySelector('h1 strong')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(document.querySelector('h1 strong')!).color).toBe('rgb(255, 72, 72)');
 
         document.querySelector('.testcase-style')!.textContent = 'h1 strong { color: green; }';
         await timeout(0);
@@ -229,7 +229,7 @@ describe('STYLE ELEMENTS', () => {
             expect(nextSibling.sheet!.cssRules.length).toBe(2);
             expect(nextSibling.classList.contains('darkreader--sync')).toBe(true);
         }
-        expect(getComputedStyle(document.querySelector('h1')!).color).toBe('rgb(255, 198, 208)');
+        expect(getComputedStyle(document.querySelector('h1')!).color).toBe('rgb(255, 209, 217)');
         expect(getComputedStyle(document.querySelector('h1 strong')!).color).toBe('rgb(255, 174, 26)');
     });
 

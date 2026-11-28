@@ -71,7 +71,7 @@ describe('LINK STYLES', () => {
         await timeout(50);
         expect(getComputedStyle(container.querySelector('h1')!).backgroundColor).toBe('rgb(102, 102, 102)');
         expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(255, 255, 255)');
-        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 72, 72)');
     });
 
     it('should override cross-origin link', async () => {
@@ -87,7 +87,7 @@ describe('LINK STYLES', () => {
         await waitForEvent('__darkreader__test__dynamicUpdateComplete');
         expect(getComputedStyle(container.querySelector('h1')!).backgroundColor).toBe('rgb(102, 102, 102)');
         expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(255, 255, 255)');
-        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 72, 72)');
     });
 
     it('should override cross-origin imports in linked CSS', async () => {
@@ -106,7 +106,7 @@ describe('LINK STYLES', () => {
         await waitForEvent('__darkreader__test__dynamicUpdateComplete');
         expect(getComputedStyle(container.querySelector('h1')!).backgroundColor).toBe('rgb(102, 102, 102)');
         expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(255, 255, 255)');
-        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 72, 72)');
     });
 
     it('should override cross-origin imports in linked CSS with capital @import', async () => {
@@ -124,7 +124,7 @@ describe('LINK STYLES', () => {
         await waitForEvent('__darkreader__test__dynamicUpdateComplete');
         expect(getComputedStyle(container.querySelector('h1')!).backgroundColor).toBe('rgb(102, 102, 102)');
         expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(255, 255, 255)');
-        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 72, 72)');
     });
 
     it('should override cross-origin link that has already been loaded', async () => {
@@ -145,7 +145,7 @@ describe('LINK STYLES', () => {
         await waitForEvent('__darkreader__test__dynamicUpdateComplete');
         expect(getComputedStyle(container.querySelector('h1')!).backgroundColor).toBe('rgb(102, 102, 102)');
         expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(255, 255, 255)');
-        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 72, 72)');
     });
 
     it('should remove manager from disabled link', async () => {
@@ -229,7 +229,7 @@ describe('LINK STYLES', () => {
         await waitForEvent('__darkreader__test__dynamicUpdateComplete');
         expect(getComputedStyle(container.querySelector('h1')!).backgroundColor).toBe('rgb(102, 102, 102)');
         expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(255, 255, 255)');
-        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 72, 72)');
     });
 
     it('should handle styles with invalid url(...)', async () => {
@@ -250,7 +250,7 @@ describe('LINK STYLES', () => {
         await timeout(1000);
         expect(getComputedStyle(container.querySelector('h1')!).backgroundColor).toBe('rgb(102, 102, 102)');
         expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(255, 255, 255)');
-        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 72, 72)');
     });
 });
 

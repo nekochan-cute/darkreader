@@ -671,6 +671,16 @@ export function getSRGBLightness(r: number, g: number, b: number): number {
     return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
 }
 
+function linearizeSRGB(value: number): number {
+    const c = value / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+}
+
+// https://www.w3.org/TR/WCAG22/#dfn-relative-luminance
+export function getRelativeLuminance({r, g, b}: RGBA): number {
+    return 0.2126 * linearizeSRGB(r) + 0.7152 * linearizeSRGB(g) + 0.0722 * linearizeSRGB(b);
+}
+
 let canvas: HTMLCanvasElement;
 let context: CanvasRenderingContext2D;
 

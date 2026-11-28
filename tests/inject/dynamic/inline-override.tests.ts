@@ -26,14 +26,14 @@ describe('INLINE STYLES', () => {
     it('should override inline style', () => {
         container.innerHTML = '<span style="color: red;">Inline style override</span>';
         createOrUpdateDynamicTheme(theme, null, false);
-        expect(getComputedStyle(document.querySelector('span')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(document.querySelector('span')!).color).toBe('rgb(255, 72, 72)');
     });
 
     it('should watch for inline style change', async () => {
         container.innerHTML = '<span style="color: red;">Watch inline style</span>';
         createOrUpdateDynamicTheme(theme, null, false);
         const span = document.querySelector('span')!;
-        expect(getComputedStyle(span).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(span).color).toBe('rgb(255, 72, 72)');
 
         span.style.color = 'green';
         await timeout(0);
@@ -48,7 +48,7 @@ describe('INLINE STYLES', () => {
         createOrUpdateDynamicTheme(theme, null, false);
         const span = container.querySelector('span')!;
         expect(getComputedStyle(span).backgroundColor).toBe('rgb(102, 102, 102)');
-        expect(getComputedStyle(span).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(span).color).toBe('rgb(255, 72, 72)');
 
         span.style.color = 'green';
         await timeout(0);
@@ -71,7 +71,7 @@ describe('INLINE STYLES', () => {
         container.innerHTML = '<span style="color:rgb(255,0,0,.87)">Unformatted inline style</span>';
         createOrUpdateDynamicTheme(theme, null, false);
         const span = container.querySelector('span')!;
-        expect(getComputedStyle(span).color).toBe('rgba(255, 26, 26, 0.87)');
+        expect(getComputedStyle(span).color).toBe('rgba(255, 72, 72, 0.87)');
     });
 
     it('should override inline value regardless of its position', () => {
@@ -80,8 +80,8 @@ describe('INLINE STYLES', () => {
             '<span id="start" style="color:rgb(255,0,0,.87)">start</span>',
         ].join('\n');
         createOrUpdateDynamicTheme(theme, null, false);
-        expect(getComputedStyle(container.querySelector('#mid')!).color).toBe('rgba(255, 26, 26, 0.87)');
-        expect(getComputedStyle(container.querySelector('#start')!).color).toBe('rgba(255, 26, 26, 0.87)');
+        expect(getComputedStyle(container.querySelector('#mid')!).color).toBe('rgba(255, 72, 72, 0.87)');
+        expect(getComputedStyle(container.querySelector('#start')!).color).toBe('rgba(255, 72, 72, 0.87)');
     });
 
     it('should override inline shorthand properties', () => {
@@ -98,21 +98,21 @@ describe('INLINE STYLES', () => {
         container.innerHTML = '<span style="color: red;">Toggle inline style</span>';
         createOrUpdateDynamicTheme(theme, null, false);
         const span = container.querySelector('span')!;
-        expect(getComputedStyle(span).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(span).color).toBe('rgb(255, 72, 72)');
 
         removeDynamicTheme();
         createOrUpdateDynamicTheme(theme, null, false);
-        expect(getComputedStyle(span).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(span).color).toBe('rgb(255, 72, 72)');
     });
 
     it('should clean up the customProp after originial is gone', async () => {
         container.innerHTML = '<span style="color: red;">Watch inline style</span>';
         createOrUpdateDynamicTheme(theme, null, false);
         const span = document.querySelector('span')!;
-        expect(getComputedStyle(span).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(span).color).toBe('rgb(255, 72, 72)');
         if (!__PLUS__) {
             expect(span.getAttribute('style')!.startsWith('color: red; --darkreader-inline-color:')).toBeTrue();
-            expect(span.getAttribute('style')!.includes('--darkreader-inline-color: var(--darkreader-text-ff0000, #ff1a1a);')).toBe(true);
+            expect(span.getAttribute('style')!.includes('--darkreader-inline-color: var(--darkreader-text-ff0000, #ff4848);')).toBe(true);
         }
 
         span.style.color = '';
@@ -137,7 +137,7 @@ describe('INLINE STYLES', () => {
         createOrUpdateDynamicTheme(theme, null, false);
 
         const rect = container.querySelector('rect')!;
-        expect(getComputedStyle(rect).fill).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(rect).fill).toBe('rgb(255, 72, 72)');
     });
 
     it('should override fill attribute', () => {
@@ -168,6 +168,6 @@ describe('INLINE STYLES', () => {
         );
         createOrUpdateDynamicTheme(theme, null, false);
         const path = container.querySelector('path')!;
-        expect(getComputedStyle(path).stroke).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(path).stroke).toBe('rgb(255, 72, 72)');
     });
 });
