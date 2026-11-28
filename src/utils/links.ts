@@ -12,7 +12,7 @@ export const PRIVACY_URL = 'https://darkreader.org/privacy/';
 export const TWITTER_URL = 'https://twitter.com/darkreaderapp';
 export const UNINSTALL_URL = 'https://darkreader.org/goodluck/';
 export const HELP_URL = 'https://darkreader.org/help';
-export const CONFIG_URL_BASE = 'https://raw.githubusercontent.com/darkreader/darkreader/main/src/config';
+export const CONFIG_URL_BASE = 'https://raw.githubusercontent.com/nekochan-cute/darkreader/main/src/config';
 
 const helpLocales = [
     'be',
