@@ -569,6 +569,9 @@ export class Extension {
                 chrome.contextMenus.removeAll();
             }
         }
+        if (prev.syncSitesFixes !== UserStorage.settings.syncSitesFixes) {
+            await ConfigManager.load({local: !UserStorage.settings.syncSitesFixes});
+        }
         const promise = Extension.onSettingsChanged(onlyUpdateActiveTab);
         promises.push(promise);
         await Promise.all(promises);
