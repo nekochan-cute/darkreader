@@ -170,4 +170,13 @@ describe('INLINE STYLES', () => {
         const path = container.querySelector('path')!;
         expect(getComputedStyle(path).stroke).toBe('rgb(255, 72, 72)');
     });
+
+    it('should handle logo SVG containing non-Latin1 characters', () => {
+        container.innerHTML = multiline(
+            '<svg class="logo" xmlns="http://www.w3.org/2000/svg"><title>ロゴ 🐱</title><rect style="fill: red;" width="10" height="10" /></svg>',
+            '<span style="color: red;">After logo</span>',
+        );
+        createOrUpdateDynamicTheme(theme, null, false);
+        expect(getComputedStyle(container.querySelector('span')!).color).toBe('rgb(255, 72, 72)');
+    });
 });

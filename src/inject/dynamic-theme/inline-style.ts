@@ -308,6 +308,15 @@ function shouldAnalyzeSVGAsImage(svg: SVGSVGElement) {
     return shouldAnalyze;
 }
 
+function utf8ToBase64(text: string): string {
+    const bytes = new TextEncoder().encode(text);
+    let binary = '';
+    for (let i = 0; i < bytes.length; i++) {
+        binary += String.fromCharCode(bytes[i]);
+    }
+    return btoa(binary);
+}
+
 let prevTheme: Theme | null = null;
 let themeKey = '';
 
@@ -537,7 +546,7 @@ export function overrideInlineStyle(element: HTMLElement, theme: Theme, ignoreIn
             const analyzeSVGAsImage = () => {
                 let svgString = svg.outerHTML;
                 svgString = svgString.replaceAll('<style class="darkreader darkreader--sync" media="screen"></style>', '');
-                const dataURL = `data:image/svg+xml;base64,${btoa(svgString)}`;
+                const dataURL = `data:image/svg+xml;base64,${utf8ToBase64(svgString)}`;
                 getImageDetails(dataURL).then((details) => {
                     if (
                         (details.isDark && details.isTransparent) ||
