@@ -33,7 +33,7 @@ describe('Correct fixes are chosen', () => {
             ['document', 'color', 'rgb(232, 230, 227)'],
             ['body', 'background-color', 'rgb(24, 26, 27)'],
             ['body', 'color', 'rgb(232, 230, 227)'],
-            ['h1', 'color', 'rgb(255, 26, 26)'],
+            ['h1', 'color', 'rgb(255, 72, 72)'],
         ]);
 
         await devtoolsUtils.paste(multiline(
@@ -86,7 +86,7 @@ describe('Correct fixes are chosen', () => {
             ['document', 'color', 'rgb(232, 230, 227)'],
             ['body', 'background-color', 'rgb(24, 26, 27)'],
             ['body', 'color', 'rgb(232, 230, 227)'],
-            ['h1', 'color', 'rgb(255, 26, 26)'],
+            ['h1', 'color', 'rgb(255, 72, 72)'],
         ]);
 
         await devtoolsUtils.paste(multiline(
@@ -139,7 +139,7 @@ describe('Correct fixes are chosen', () => {
             ['document', 'color', 'rgb(232, 230, 227)'],
             ['body', 'background-color', 'rgb(24, 26, 27)'],
             ['body', 'color', 'rgb(232, 230, 227)'],
-            ['h1', 'color', 'rgb(255, 26, 26)'],
+            ['h1', 'color', 'rgb(255, 72, 72)'],
         ]);
 
         await devtoolsUtils.paste(multiline(
@@ -194,7 +194,7 @@ describe('Correct fixes are chosen', () => {
             ['document', 'color', 'rgb(232, 230, 227)'],
             ['body', 'background-color', 'rgb(24, 26, 27)'],
             ['body', 'color', 'rgb(232, 230, 227)'],
-            ['h1', 'color', 'rgb(255, 26, 26)'],
+            ['h1', 'color', 'rgb(255, 72, 72)'],
         ]);
 
         await devtoolsUtils.paste(multiline(

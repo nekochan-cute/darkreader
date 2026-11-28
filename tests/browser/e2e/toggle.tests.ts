@@ -37,8 +37,8 @@ describe('Toggling the extension', () => {
             ['document', 'color', 'rgb(232, 230, 227)'],
             ['body', 'background-color', 'rgb(24, 26, 27)'],
             ['body', 'color', 'rgb(232, 230, 227)'],
-            ['h1', 'color', 'rgb(255, 26, 26)'],
-            ['a', 'color', 'rgb(51, 145, 255)'],
+            ['h1', 'color', 'rgb(255, 72, 72)'],
+            ['a', 'color', 'rgb(90, 166, 255)'],
         ]);
 
         await popupUtils.click('.toggle__off');
@@ -61,8 +61,8 @@ describe('Toggling the extension', () => {
             ['document', 'color', 'rgb(232, 230, 227)'],
             ['body', 'background-color', 'rgb(24, 26, 27)'],
             ['body', 'color', 'rgb(232, 230, 227)'],
-            ['h1', 'color', 'rgb(255, 26, 26)'],
-            ['a', 'color', 'rgb(51, 145, 255)'],
+            ['h1', 'color', 'rgb(255, 72, 72)'],
+            ['a', 'color', 'rgb(90, 166, 255)'],
         ]);
     });
 
@@ -77,8 +77,8 @@ describe('Toggling the extension', () => {
             ['document', 'color', 'rgb(232, 230, 227)'],
             ['body', 'background-color', 'rgb(24, 26, 27)'],
             ['body', 'color', 'rgb(232, 230, 227)'],
-            ['h1', 'color', 'rgb(255, 26, 26)'],
-            ['a', 'color', 'rgb(51, 145, 255)'],
+            ['h1', 'color', 'rgb(255, 72, 72)'],
+            ['a', 'color', 'rgb(90, 166, 255)'],
         ]);
 
         await popupUtils.click(automationMenuSelector);
@@ -105,8 +105,8 @@ describe('Toggling the extension', () => {
             ['document', 'color', 'rgb(232, 230, 227)'],
             ['body', 'background-color', 'rgb(24, 26, 27)'],
             ['body', 'color', 'rgb(232, 230, 227)'],
-            ['h1', 'color', 'rgb(255, 26, 26)'],
-            ['a', 'color', 'rgb(51, 145, 255)'],
+            ['h1', 'color', 'rgb(255, 72, 72)'],
+            ['a', 'color', 'rgb(90, 166, 255)'],
         ]);
 
         await emulateColorScheme('light');
@@ -127,8 +127,8 @@ describe('Toggling the extension', () => {
             ['document', 'color', 'rgb(232, 230, 227)'],
             ['body', 'background-color', 'rgb(24, 26, 27)'],
             ['body', 'color', 'rgb(232, 230, 227)'],
-            ['h1', 'color', 'rgb(255, 26, 26)'],
-            ['a', 'color', 'rgb(51, 145, 255)'],
+            ['h1', 'color', 'rgb(255, 72, 72)'],
+            ['a', 'color', 'rgb(90, 166, 255)'],
         ]);
 
         await emulateColorScheme('dark');
@@ -141,8 +141,8 @@ describe('Toggling the extension', () => {
             ['document', 'color', 'rgb(232, 230, 227)'],
             ['body', 'background-color', 'rgb(24, 26, 27)'],
             ['body', 'color', 'rgb(232, 230, 227)'],
-            ['h1', 'color', 'rgb(255, 26, 26)'],
-            ['a', 'color', 'rgb(51, 145, 255)'],
+            ['h1', 'color', 'rgb(255, 72, 72)'],
+            ['a', 'color', 'rgb(90, 166, 255)'],
         ];
 
         const lightPageExpectations: StyleExpectations = [
@@ -155,8 +155,8 @@ describe('Toggling the extension', () => {
         ];
 
         const darkSubframePageExpectations: StyleExpectations = [
-            [['iframe', 'h1'], 'color', 'rgb(255, 26, 26)'],
-            [['iframe', 'a'], 'color', 'rgb(51, 145, 255)'],
+            [['iframe', 'h1'], 'color', 'rgb(255, 72, 72)'],
+            [['iframe', 'a'], 'color', 'rgb(90, 166, 255)'],
         ];
 
         const lightSubframePageExpectations: StyleExpectations = [

@@ -75,13 +75,13 @@ describe('Different paths in URL patterns', () => {
             [['iframe#red', 'document'], 'color', 'rgb(232, 230, 227)'],
             [['iframe#red', 'body'], 'background-color', 'rgba(0, 0, 0, 0)'],
             [['iframe#red', 'body'], 'color', 'rgb(232, 230, 227)'],
-            [['iframe#red', 'h1'], 'color', 'rgb(255, 26, 26)'],
+            [['iframe#red', 'h1'], 'color', 'rgb(255, 72, 72)'],
 
             [['iframe#blue', 'document'], 'background-color', 'rgba(0, 0, 0, 0)'],
             [['iframe#blue', 'document'], 'color', 'rgb(232, 230, 227)'],
             [['iframe#blue', 'body'], 'background-color', 'rgba(0, 0, 0, 0)'],
             [['iframe#blue', 'body'], 'color', 'rgb(232, 230, 227)'],
-            [['iframe#blue', 'h1'], 'color', 'rgb(51, 125, 255)'],
+            [['iframe#blue', 'h1'], 'color', 'rgb(119, 169, 255)'],
         ]);
 
         await devtoolsUtils.paste([
@@ -168,13 +168,13 @@ describe('Different paths in URL patterns', () => {
             [['iframe#red', 'document'], 'color', 'rgb(232, 230, 227)'],
             [['iframe#red', 'body'], 'background-color', 'rgba(0, 0, 0, 0)'],
             [['iframe#red', 'body'], 'color', 'rgb(232, 230, 227)'],
-            [['iframe#red', 'h1'], 'color', 'rgb(255, 26, 26)'],
+            [['iframe#red', 'h1'], 'color', 'rgb(255, 72, 72)'],
 
             [['iframe#blue', 'document'], 'background-color', 'rgba(0, 0, 0, 0)'],
             [['iframe#blue', 'document'], 'color', 'rgb(232, 230, 227)'],
             [['iframe#blue', 'body'], 'background-color', 'rgba(0, 0, 0, 0)'],
             [['iframe#blue', 'body'], 'color', 'rgb(232, 230, 227)'],
-            [['iframe#blue', 'h1'], 'color', 'rgb(51, 125, 255)'],
+            [['iframe#blue', 'h1'], 'color', 'rgb(119, 169, 255)'],
         ]);
     });
 });

@@ -26,7 +26,7 @@ describe('Style override', () => {
             ['document', 'color', 'rgb(232, 230, 227)'],
             ['body', 'background-color', 'rgb(24, 26, 27)'],
             ['body', 'color', 'rgb(232, 230, 227)'],
-            ['a', 'color', 'rgb(51, 145, 255)'],
+            ['a', 'color', 'rgb(90, 166, 255)'],
         ]);
     });
 
@@ -53,7 +53,7 @@ describe('Style override', () => {
             ['body', 'background-color', 'rgb(96, 104, 108)'],
             ['body', 'color', 'rgb(232, 230, 227)'],
             ['h1', 'color', 'rgb(232, 230, 227)'],
-            ['h1 strong', 'color', 'rgb(255, 26, 26)'],
+            ['h1 strong', 'color', 'rgb(255, 72, 72)'],
         ]);
     });
 
@@ -81,7 +81,7 @@ describe('Style override', () => {
 
         await expectStyles([
             ['h1', 'color', 'rgb(152, 143, 129)'],
-            ['h1 strong', 'color', 'rgb(255, 26, 26)'],
+            ['h1 strong', 'color', 'rgb(255, 72, 72)'],
         ]);
 
         if (product === 'edge') {
@@ -129,7 +129,7 @@ describe('Style override', () => {
 
         await expectStyles([
             ['h1', 'color', 'rgb(152, 143, 129)'],
-            ['strong', 'color', 'rgb(255, 26, 26)'],
+            ['strong', 'color', 'rgb(255, 72, 72)'],
         ]);
     });
 
@@ -240,7 +240,7 @@ describe('Style override', () => {
         });
 
         await expectStyles([
-            ['h1', 'color', 'rgb(255, 160, 177)'],
+            ['h1', 'color', 'rgb(255, 183, 195)'],
         ]);
 
         if (product === 'edge') {
@@ -290,7 +290,7 @@ describe('Style override', () => {
         });
 
         await expectStyles([
-            [['custom-element', 'p'], 'color', 'rgb(255, 160, 177)'],
+            [['custom-element', 'p'], 'color', 'rgb(255, 183, 195)'],
         ]);
     });
 

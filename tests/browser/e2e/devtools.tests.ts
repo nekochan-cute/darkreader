@@ -34,8 +34,8 @@ describe('Modifying config via Developer tools', () => {
             ['document', 'color', 'rgb(232, 230, 227)'],
             ['body', 'background-color', 'rgb(24, 26, 27)'],
             ['body', 'color', 'rgb(232, 230, 227)'],
-            ['h1', 'color', 'rgb(255, 26, 26)'],
-            ['a', 'color', 'rgb(51, 145, 255)'],
+            ['h1', 'color', 'rgb(255, 72, 72)'],
+            ['a', 'color', 'rgb(90, 166, 255)'],
         ]);
 
         await devtoolsUtils.paste([
@@ -65,7 +65,7 @@ describe('Modifying config via Developer tools', () => {
             ['body', 'color', 'rgb(232, 230, 227)'],
             ['h1', 'background-color', 'rgb(0, 0, 0)'],
             ['h1', 'color', 'rgb(255, 255, 255)'],
-            ['a', 'color', 'rgb(51, 145, 255)'],
+            ['a', 'color', 'rgb(90, 166, 255)'],
         ]);
 
         await devtoolsUtils.reset();
@@ -75,8 +75,8 @@ describe('Modifying config via Developer tools', () => {
             ['document', 'color', 'rgb(232, 230, 227)'],
             ['body', 'background-color', 'rgb(24, 26, 27)'],
             ['body', 'color', 'rgb(232, 230, 227)'],
-            ['h1', 'color', 'rgb(255, 26, 26)'],
-            ['a', 'color', 'rgb(51, 145, 255)'],
+            ['h1', 'color', 'rgb(255, 72, 72)'],
+            ['a', 'color', 'rgb(90, 166, 255)'],
         ]);
     });
 });

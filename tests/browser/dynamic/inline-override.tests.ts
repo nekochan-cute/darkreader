@@ -24,13 +24,13 @@ describe('Inline style override', () => {
     it('should override inline style', async () => {
         await loadBasicPage();
 
-        await expectStyles(['span', 'color', 'rgb(255, 26, 26)']);
+        await expectStyles(['span', 'color', 'rgb(255, 72, 72)']);
     });
 
     it('should watch for inline style change', async () => {
         await loadBasicPage();
 
-        await expectStyles(['span', 'color', 'rgb(255, 26, 26)']);
+        await expectStyles(['span', 'color', 'rgb(255, 72, 72)']);
 
         await expect(pageUtils.evaluateScript(async () => {
             const span = document.querySelector('span')!;
