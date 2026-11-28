@@ -41,11 +41,12 @@ export const Matrix = {
         ];
     },
 
+    // Inverts Rec. 709 luma while keeping hue, so e.g. yellow turns dark and blue turns light.
     invertNHue(): Matrix5x5 {
         return [
-            [0.333, -0.667, -0.667, 0, 1],
-            [-0.667, 0.333, -0.667, 0, 1],
-            [-0.667, -0.667, 0.333, 0, 1],
+            [0.5748, -1.4304, -0.1444, 0, 1],
+            [-0.4252, -0.4304, -0.1444, 0, 1],
+            [-0.4252, -1.4304, 0.8556, 0, 1],
             [0, 0, 0, 1, 0],
             [0, 0, 0, 0, 1],
         ];
