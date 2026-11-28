@@ -4,6 +4,15 @@ import {isSystemDarkModeEnabled} from '../utils/media-query';
 
 const COLOR_SCHEME_META_SELECTOR = 'meta[name="color-scheme"]';
 
+function hasOwnText(element: Element) {
+    for (const node of element.childNodes) {
+        if (node.nodeType === Node.TEXT_NODE && node.textContent!.trim()) {
+            return true;
+        }
+    }
+    return false;
+}
+
 function hasBuiltInDarkTheme() {
     const rootStyle = getComputedStyle(document.documentElement);
     if (rootStyle.filter.includes('invert(1)') || rootStyle.colorScheme === 'dark') {
@@ -18,41 +27,70 @@ function hasBuiltInDarkTheme() {
     const stepY = Math.floor(winHeight / Math.min(MAX_ROW_COUNT, Math.ceil(winHeight / CELL_SIZE)));
 
     const processedElements = new Set<Element>();
+    let darkSampleCount = 0;
+    let canvasSampleCount = 0;
 
     for (let y = Math.floor(stepY / 2); y < winHeight; y += stepY) {
         for (let x = Math.floor(stepX / 2); x < winWidth; x += stepX) {
             const element = document.elementFromPoint(x, y);
-            if (!element || processedElements.has(element) || element.tagName.toLocaleLowerCase() === 'img') {
+            if (!element || processedElements.has(element) || ['img', 'video', 'canvas'].includes(element.tagName.toLocaleLowerCase())) {
                 continue;
             }
             processedElements.add(element);
-            const style = element === document.documentElement ? rootStyle : getComputedStyle(element);
-            const bgColor = parseColorWithCache(style.backgroundColor);
-            if (!bgColor) {
-                return false;
+
+            // Transparent elements show whatever is behind them, so walk up to the first painted background
+            let current: Element | null = element;
+            let hasBgImage = false;
+            let bgLightness: number | null = null;
+            while (current && current !== document.body && current !== document.documentElement) {
+                const style = getComputedStyle(current);
+                const bgColor = parseColorWithCache(style.backgroundColor);
+                if (!bgColor) {
+                    return false;
+                }
+                if (bgColor.r === 24 && bgColor.g === 26 && bgColor.b === 27) {
+                    // For some websites changes to CSSStyleSheet.disabled and HTMLStyleElement.textContent
+                    // are not being applied synchronously. For example https://zorin.com/
+                    // Probably a browser bug. Treat as not having a dark theme.
+                    return false;
+                }
+                // Nearly opaque backgrounds (e.g. blurred headers) are judged by their own color
+                if (bgColor.a! >= 0.8) {
+                    bgLightness = getSRGBLightness(bgColor.r, bgColor.g, bgColor.b);
+                    break;
+                }
+                if (style.backgroundImage !== 'none') {
+                    hasBgImage = true;
+                    break;
+                }
+                current = current.parentElement;
             }
-            if (bgColor.r === 24 && bgColor.g === 26 && bgColor.b === 27) {
-                // For some websites changes to CSSStyleSheet.disabled and HTMLStyleElement.textContent
-                // are not being applied synchronously. For example https://zorin.com/
-                // Probably a browser bug. Treat as not having a dark theme.
-                return false;
-            }
-            if (bgColor.a === 1) {
-                const bgLightness = getSRGBLightness(bgColor.r, bgColor.g, bgColor.b);
+
+            if (bgLightness != null) {
                 if (bgLightness > 0.6) {
                     return false;
                 }
+                darkSampleCount++;
+            } else if (hasBgImage) {
+                // Background color is unknown, so judge by the text drawn on top of it
+                if (hasOwnText(element)) {
+                    const textColor = parseColorWithCache(getComputedStyle(element).color);
+                    if (!textColor) {
+                        return false;
+                    }
+                    if (getSRGBLightness(textColor.r, textColor.g, textColor.b) < 0.4) {
+                        return false;
+                    }
+                }
             } else {
-                const textColor = parseColorWithCache(style.color);
-                if (!textColor) {
-                    return false;
-                }
-                const textLightness = getSRGBLightness(textColor.r, textColor.g, textColor.b);
-                if (textLightness < 0.4) {
-                    return false;
-                }
+                canvasSampleCount++;
             }
         }
+    }
+
+    // A single element can cover every sample point and hide its background behind images
+    if (canvasSampleCount === 0 && darkSampleCount >= 2) {
+        return true;
     }
 
     const rootColor = parseColorWithCache(rootStyle.backgroundColor);
@@ -100,13 +138,7 @@ function getDeclaredDarkTheme(): boolean | null {
     return null;
 }
 
-function runCheck(callback: (hasDarkTheme: boolean) => void) {
-    const declared = getDeclaredDarkTheme();
-    if (declared != null) {
-        callback(declared);
-        return;
-    }
-
+function measureDarkTheme() {
     const drSheets = Array.from(document.styleSheets).filter((s) => (s.ownerNode as HTMLElement)?.classList.contains('darkreader'))
         .concat(
             Array.isArray(document.adoptedStyleSheets) ? Array.from(document.adoptedStyleSheets).filter(
@@ -118,7 +150,56 @@ function runCheck(callback: (hasDarkTheme: boolean) => void) {
     const darkThemeDetected = hasBuiltInDarkTheme();
 
     drSheets.forEach((sheet) => sheet.disabled = false);
-    callback(darkThemeDetected);
+    return darkThemeDetected;
+}
+
+const RECHECK_DELAYS = [1000, 3000];
+let recheckTimers: Array<ReturnType<typeof setTimeout>> = [];
+let recheckListener: (() => void) | null = null;
+let declarationObserver: MutationObserver | null = null;
+
+function runCheck(callback: (hasDarkTheme: boolean) => void) {
+    const declared = getDeclaredDarkTheme();
+    if (declared != null) {
+        callback(declared);
+        return;
+    }
+    if (measureDarkTheme()) {
+        callback(true);
+        return;
+    }
+
+    // Stylesheets and client-side rendering may still be pending, so look again shortly and once loading completes
+    const recheck = () => {
+        if (getDeclaredDarkTheme() ?? measureDarkTheme()) {
+            stopDarkThemeDetector();
+            callback(true);
+        }
+    };
+    recheckTimers = RECHECK_DELAYS.map((delay) => setTimeout(recheck, delay));
+    if (document.readyState !== 'complete') {
+        recheckListener = () => {
+            if (document.readyState === 'complete') {
+                document.removeEventListener('readystatechange', recheckListener!);
+                recheckListener = null;
+                recheck();
+            }
+        };
+        document.addEventListener('readystatechange', recheckListener);
+    }
+    // Scripts often switch to a dark theme by adding a class or data attribute after loading
+    declarationObserver = new MutationObserver(() => {
+        if (getDeclaredDarkTheme()) {
+            stopDarkThemeDetector();
+            callback(true);
+        }
+    });
+    const attributeFilter = ['class', 'data-theme'];
+    declarationObserver.observe(document.documentElement, {attributes: true, attributeFilter});
+    if (document.body) {
+        declarationObserver.observe(document.body, {attributes: true, attributeFilter});
+    }
+    callback(false);
 }
 
 function hasSomeStyle() {
@@ -212,6 +293,14 @@ export function stopDarkThemeDetector(): void {
         document.removeEventListener('readystatechange', readyStateListener);
         readyStateListener = null;
     }
+    if (recheckListener) {
+        document.removeEventListener('readystatechange', recheckListener);
+        recheckListener = null;
+    }
+    recheckTimers.forEach((timer) => clearTimeout(timer));
+    recheckTimers = [];
+    declarationObserver?.disconnect();
+    declarationObserver = null;
     stopDetectingUsingHint();
 }
 
